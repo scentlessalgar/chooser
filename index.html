@@ -47,7 +47,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 15px; background: var(--soft); font-size: 13px; font-weight: 500; border: none; color: var(--text); }
 button.chip { cursor: pointer; color: var(--accent-soft-ink); background: var(--accent-soft); }
-.big-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 112px; padding: 22px 24px; border: none; border-radius: 24px; background: var(--accent); color: var(--accent-ink); text-align: left; cursor: pointer; }
+.big-btn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 96px; padding: 20px 24px; border: none; border-radius: 24px; background: var(--accent); color: var(--accent-ink); text-align: left; cursor: pointer; }
 .big-btn .t { font-family: var(--display); font-size: 26px; font-weight: 700; display: block; }
 .big-btn .s { font-size: 14px; color: #4A1630; display: block; margin-top: 6px; }
 .big-btn .arrow { width: 48px; height: 48px; border-radius: 24px; background: var(--bg); color: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -55,6 +55,30 @@ button.chip { cursor: pointer; color: var(--accent-soft-ink); background: var(--
 .alt-btn .t { font-family: var(--display); font-size: 20px; font-weight: 700; display: block; }
 .alt-btn .s { font-size: 13px; color: var(--muted); display: block; margin-top: 4px; }
 .alt-btn .ico { width: 44px; height: 44px; border-radius: 22px; background: var(--accent-soft); color: var(--accent-soft-ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg { display: grid; gap: 4px; padding: 4px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seg button { min-height: 44px; border-radius: 14px; border: none; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 2px; }
+.seg4 button { min-height: 56px; font-size: 14px; }
+.seg button .sub { font-size: 11px; font-weight: 500; color: var(--muted); }
+.seg button.sel { background: var(--accent); color: var(--accent-ink); }
+.seg button.sel .sub { color: var(--accent-ink); }
+.seg button:disabled, .seg button:disabled .sub { color: #7A7380; cursor: default; }
+.cal { padding: 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-head span { font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; }
+.cal-grid button { height: 36px; border-radius: 10px; border: none; background: var(--soft); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; padding: 0; }
+.cal-grid button.sel { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.cal-grid .off { height: 36px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5E5764; }
+.where { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--text); }
+.where svg { color: var(--accent-soft-ink); flex-shrink: 0; }
+.where small { font-weight: 400; font-size: 13px; color: var(--muted); }
+.wx { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--accent-soft); }
+.wx svg { color: var(--accent-soft-ink); flex-shrink: 0; }
+.wx .k { display: block; font-size: 13px; font-weight: 600; color: var(--accent-soft-ink); }
+.wx .v { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-top: 2px; }
 /* questions */
 .progress { flex: 1; display: flex; gap: 6px; }
 .progress span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
@@ -228,8 +252,7 @@ var ENERGY_WHY = ['Low effort, maximum cosy', 'A gentle pace', 'Gets everyone mo
 var QS = [
   { key: 'who', title: 'Who’s joining in?', why: 'So everyone can actually take part. Pick all that apply.', multi: true },
   { key: 'energy', title: 'How’s everyone feeling?', why: 'So a lazy afternoon doesn’t get a climbing wall.' },
-  { key: 'io', title: 'Staying in or heading out?', why: 'So we don’t suggest a trip out once the slippers are on.' },
-  { key: 'when', title: 'When are we doing this?', why: 'So suggestions fit the time left, the light and opening hours.' }
+  { key: 'io', title: 'Staying in or heading out?', why: 'So we don’t suggest a trip out once the slippers are on.' }
 ];
 var PERIODS = { morning: { label: 'morning', from: 9, to: 12 }, afternoon: { label: 'afternoon', from: 12, to: 17 }, evening: { label: 'evening', from: 17, to: 21 }, allday: { label: 'day', from: 9, to: 21 } };
 var PHRASES = [
@@ -246,25 +269,54 @@ var SUNSET_BY_MONTH = [16.3, 17.1, 18.0, 19.9, 20.7, 21.3, 21.2, 20.5, 19.4, 18.
 var S = {
   screen: 'splash', phrase: Math.floor(Math.random() * PHRASES.length), step: 0,
   a: blank(), mode: 'questions', deck: [], hidden: {}, idx: 0, shortlist: [], pick: null,
-  sheet: null, toast: null, dx: 0
+  sheet: null, toast: null, dx: 0,
+  when: { mode: 'today', period: 'morning', other: 2 }
 };
 var LOC = { lat: MK.lat, lon: MK.lon, mine: false, asking: false, label: 'Milton Keynes' };
 var WX = null, WX_FAILED = false;
-function blank() { return { who: [], energy: null, io: null, when: null, peckish: false }; }
+function blank() { return { who: [], energy: null, io: null, peckish: false }; }
 
 /* ---------- Time, weather, location ---------- */
 function nowH() { var d = new Date(); return d.getHours() + d.getMinutes() / 60; }
 function clock(h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; } var ap = hh >= 12 ? 'pm' : 'am'; var h12 = hh % 12 === 0 ? 12 : hh % 12; return h12 + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + ap; }
 function dayName() { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()]; }
-function sunset() { return WX && WX.sunset ? WX.sunset : SUNSET_BY_MONTH[new Date().getMonth()]; }
+var MAX_DAYS = 14; /* how far ahead "Another day" goes (weather forecast covers up to 16 days) */
+function dateAt(n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
+function dateKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function fmtDate(d) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()]; }
+function curOffset() { var w = S.when; return w.mode === 'today' ? 0 : w.mode === 'tomorrow' ? 1 : w.other; }
+function sunsetOn(off) {
+  var day = WX && WX.days && WX.days[off];
+  return day && day.sunset ? day.sunset : SUNSET_BY_MONTH[dateAt(off).getMonth()];
+}
+function sunset() { return sunsetOn(curOffset()); }
 function periodAt(h) { return h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'; }
 function hoursText(x) { return x >= 1.75 ? 'about ' + Math.round(x) + ' hours' : x >= 0.75 ? 'about an hour' : 'under an hour'; }
-function slot(when) {
-  var h = nowH(), isNow = !when || when === 'now';
-  var p = isNow ? periodAt(h) : when, P = PERIODS[p];
-  var start = isNow ? Math.max(h, P.from) : P.from;
-  var cap = Math.max(P.to - start, isNow ? 1.5 : 0);
-  return { period: p, start: start, cap: cap, dark: start >= sunset() - 0.25 || p === 'evening', late: start >= 17, daylightLeft: Math.max(0, sunset() - start), isNow: isNow };
+function leftShort(x) { var m = Math.max(0, Math.round(x * 60)), hh = Math.floor(m / 60), mm = m % 60; return (hh ? hh + 'h' + (mm ? ' ' + mm + 'm' : '') : mm + 'm') + ' left'; }
+/* A part of today counts as passed once there's under 45 minutes of it left; "All day" only works before 10am */
+function passedToday(p) { var h = nowH(); return p === 'allday' ? h >= 10 : PERIODS[p].to - Math.max(h, PERIODS[p].from) < 0.75; }
+function todayOpen() { return ['morning', 'afternoon', 'evening'].some(function (p) { return !passedToday(p); }); }
+function firstOpenToday() { var o = ['morning', 'afternoon', 'evening'].filter(function (p) { return !passedToday(p); }); return o[0] || 'morning'; }
+function fixWhen() {
+  var w = S.when;
+  if (w.mode === 'today' && !todayOpen()) { w.mode = 'tomorrow'; w.period = 'morning'; }
+  if (w.mode === 'today' && passedToday(w.period)) w.period = firstOpenToday();
+  if (w.other < 2 || w.other > MAX_DAYS) w.other = 2;
+}
+function slot() {
+  fixWhen();
+  var h = nowH(), off = curOffset(), p = S.when.period, P = PERIODS[p];
+  var isNow = off === 0 && h >= P.from;
+  var start = off === 0 ? Math.max(h, P.from) : P.from;
+  var cap = Math.max(P.to - start, isNow ? 1.5 : 0), ss = sunsetOn(off);
+  return { period: p, start: start, end: P.to, cap: cap, dark: start >= ss - 0.25 || p === 'evening', late: start >= 17, daylightLeft: Math.max(0, ss - start), isNow: isNow, offset: off };
+}
+/* "This evening", "Tomorrow morning", "Sat 2 Jan, all day" */
+function whenTitle() {
+  var off = curOffset(), p = S.when.period, word = p === 'allday' ? 'all day' : PERIODS[p].label;
+  if (off === 0) return p === 'allday' ? 'Today, all day' : 'This ' + word;
+  if (off === 1) return 'Tomorrow ' + word;
+  return fmtDate(dateAt(off)) + ', ' + word;
 }
 function isWetCode(c) { return (c >= 51 && c <= 67) || (c >= 71 && c <= 86) || c >= 95; }
 function wxText(c) {
@@ -272,22 +324,44 @@ function wxText(c) {
   if (c <= 57) return 'Drizzle'; if (c === 61) return 'Light rain'; if (c === 63) return 'Rain'; if (c <= 67) return 'Heavy rain';
   if (c <= 77) return 'Snow'; if (c <= 82) return 'Showers'; if (c <= 86) return 'Snow showers'; return 'Thunderstorms';
 }
-function wetAt(startH) {
+function hoursIn(sl) {
+  if (!WX || !WX.hourly) return [];
+  var key = dateKey(dateAt(sl.offset)), from = Math.floor(sl.start), to = Math.ceil(Math.min(sl.end, sl.start + Math.max(sl.cap, 1)));
+  return WX.hourly.filter(function (x) { return x.d === key && x.h >= from && x.h < to; });
+}
+function wetFor(sl) {
   if (!WX) return false;
-  if (startH - nowH() < 1) return isWetCode(WX.code);
-  var hr = Math.floor(startH);
-  for (var i = 0; i < WX.hourly.length; i++) if (WX.hourly[i].h === hr) return isWetCode(WX.hourly[i].code) || WX.hourly[i].prob >= 60;
-  return isWetCode(WX.code);
+  if (sl.isNow && sl.start - nowH() < 1 && WX.code != null) { if (isWetCode(WX.code)) return true; }
+  var hrs = hoursIn(sl); if (!hrs.length) return sl.isNow ? isWetCode(WX.code) : false;
+  var wet = hrs.filter(function (x) { return isWetCode(x.code) || x.prob >= 60; }).length;
+  return wet >= Math.max(1, Math.ceil(hrs.length / 3));
+}
+function wxSummary() {
+  if (!WX) return { icon: 'cloud', text: WX_FAILED ? 'Weather unavailable right now' : 'Checking the weather…' };
+  var sl = slot(), hrs = hoursIn(sl), code, temp, notes = [];
+  if (sl.isNow && WX.code != null) { code = WX.code; temp = WX.temp + '°C'; }
+  else if (hrs.length) {
+    var wetH = hrs.filter(function (x) { return isWetCode(x.code); });
+    code = wetH.length >= Math.max(1, Math.ceil(hrs.length / 3)) ? wetH[0].code : hrs[Math.floor(hrs.length / 2)].code;
+    var ts = hrs.map(function (x) { return x.temp; }), lo = Math.round(Math.min.apply(null, ts)), hi = Math.round(Math.max.apply(null, ts));
+    temp = lo === hi ? lo + '°C' : lo + '–' + hi + '°C';
+  } else return { icon: 'cloud', text: 'No forecast for then yet' };
+  var ss = sunsetOn(sl.offset);
+  if (sl.offset === 0 && nowH() >= ss) notes.push('already dark');
+  else if (ss > sl.start && ss < sl.end) notes.push('dark from ' + clock(ss));
+  else if (sl.start >= ss) notes.push('dark');
+  if (sl.offset > 7) notes.push('forecast may change');
+  return { icon: isWetCode(code) ? 'rain' : code <= 1 ? 'sun' : 'cloud', text: [wxText(code) + ', ' + temp].concat(notes).join(' · ') };
 }
 function loadWeather() {
   var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LOC.lat.toFixed(3) + '&longitude=' + LOC.lon.toFixed(3) +
-    '&current=temperature_2m,weather_code&hourly=weather_code,precipitation_probability&daily=sunset&timezone=auto&forecast_days=1';
+    '&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&daily=sunset&timezone=auto&forecast_days=16';
   return fetch(url).then(function (r) { if (!r.ok) throw new Error('weather'); return r.json(); }).then(function (j) {
-    var ss = j.daily && j.daily.sunset && j.daily.sunset[0];
+    var hm = function (t) { return parseInt(t.slice(11, 13), 10) + parseInt(t.slice(14, 16), 10) / 60; };
     WX = {
       temp: Math.round(j.current.temperature_2m), code: j.current.weather_code,
-      sunset: ss ? parseInt(ss.slice(11, 13), 10) + parseInt(ss.slice(14, 16), 10) / 60 : null,
-      hourly: (j.hourly.time || []).map(function (t, i) { return { h: parseInt(t.slice(11, 13), 10), code: j.hourly.weather_code[i], prob: j.hourly.precipitation_probability[i] || 0 }; })
+      days: (j.daily.time || []).map(function (d, i) { var ss = j.daily.sunset[i]; return { d: d, sunset: ss ? hm(ss) : null }; }),
+      hourly: (j.hourly.time || []).map(function (t, i) { return { d: t.slice(0, 10), h: parseInt(t.slice(11, 13), 10), temp: j.hourly.temperature_2m[i], code: j.hourly.weather_code[i], prob: j.hourly.precipitation_probability[i] || 0 }; })
     };
     WX_FAILED = false; render();
   }).catch(function () { WX_FAILED = true; render(); });
@@ -326,18 +400,18 @@ function placesFor(i) {
 }
 
 /* ---------- Filtering ---------- */
-function inSeason(i) { if (!i.season) return true; var m = new Date().getMonth() + 1; return m >= i.season[0] && m <= i.season[1]; }
+function inSeason(i) { if (!i.season) return true; var m = dateAt(curOffset()).getMonth() + 1; return m >= i.season[0] && m <= i.season[1]; }
 function matches(i, a) {
   for (var k = 0; k < a.who.length; k++) if (i.ages.indexOf(a.who[k]) === -1) return false;
   if (a.energy !== null && Math.abs(i.energy - a.energy) > 1) return false;
   if (a.io === 'in' && i.io === 'out') return false;
   if (a.io === 'out' && i.io === 'in') return false;
-  if (a.when && i.hours > slot(a.when).cap) return false;
+  if (i.hours > slot().cap) return false;
   return true;
 }
 function build(mode, a) {
-  var sl = slot(mode === 'surprise' ? 'now' : (a.when || 'now'));
-  var wet = wetAt(sl.start);
+  var sl = slot();
+  var wet = wetFor(sl);
   var hidden = { rain: 0, dark: 0, closed: 0, season: 0 };
   var base = mode === 'surprise'
     ? SURPRISE.map(function (id) { return IDEAS.filter(function (i) { return i.id === id; })[0]; }).filter(function (i) { return i.hours <= Math.max(sl.cap, 1); })
@@ -354,18 +428,20 @@ function build(mode, a) {
 }
 function idea(id) { return IDEAS.filter(function (i) { return i.id === id; })[0]; }
 function whyFor(i) {
-  var a = S.a, sl = slot(S.mode === 'surprise' ? 'now' : (a.when || 'now')), wet = wetAt(sl.start), why = [];
+  var a = S.a, sl = slot(), wet = wetFor(sl), why = [];
   if (i.io === 'in') why.push(wet ? 'Indoors, so the rain won’t matter' : 'Easy to do at home');
   else if (i.io === 'both') why.push(wet ? 'Works indoors if it’s wet' : 'Works at home or outside');
   else why.push(wet ? (i.rainNote || 'Mostly under cover') : (WX ? (i.dryNote || 'Dry out there' + (sl.isNow ? ' right now' : ' then')) : (i.rainNote || 'Good in most weather')));
   if (a.peckish && i.food) why.push('Sorts out the peckish problem');
+  var t = whenTitle();
   var whenWhy = sl.isNow ? ((i.daylight && !sl.dark && sl.daylightLeft < 4) ? 'Done before it gets dark' : 'Fits the time left this ' + PERIODS[sl.period].label)
-    : a.when === 'allday' ? 'Plenty of time today' : 'Good for this ' + PERIODS[a.when].label;
+    : sl.period === 'allday' ? 'Plenty of time ' + (sl.offset === 0 ? 'today' : sl.offset === 1 ? 'tomorrow' : 'on ' + fmtDate(dateAt(sl.offset)))
+    : 'Good for ' + t.charAt(0).toLowerCase() + t.slice(1);
   if (S.mode === 'surprise') { why.push(whenWhy); why.push(ENERGY_WHY[i.energy]); }
   else {
     if (a.energy !== null) why.push(ENERGY_WHY[i.energy]);
     if (a.who.length) why.push('Works for ' + joinList(a.who.map(function (v) { return WHO_SHORT[v]; })));
-    if (a.when) why.push(whenWhy);
+    why.push(whenWhy);
   }
   return why.slice(0, 4);
 }
@@ -387,33 +463,45 @@ function vSplash() {
     '<div class="grow"></div><button class="chip-btn" data-act="phrase">' + ico('shuffle', 18) + 'Give me another line</button>' +
     (/github\.io$/.test(location.hostname) ? '<a class="back-link" href="https://scentlessalgar.github.io/" style="position:static;transform:none;margin-top:16px;align-self:center;color:var(--muted)">← All projects</a>' : '') + '</section>';
 }
-function weatherChip() {
-  if (WX) return '<span class="chip">' + ico(isWetCode(WX.code) ? 'rain' : WX.code <= 1 ? 'sun' : 'cloud', 15) + wxText(WX.code) + ', ' + WX.temp + '°C</span>';
-  return '<span class="chip">' + ico('cloud', 15) + (WX_FAILED ? 'Weather unavailable' : 'Checking the weather…') + '</span>';
+function calHtml() {
+  var first = dateAt(0), startOff = -((first.getDay() + 6) % 7), cells = '';
+  for (var n = startOff; n < startOff + 21; n++) {
+    var d = dateAt(n);
+    if (n >= 2 && n <= MAX_DAYS) cells += '<button class="' + (S.when.other === n ? 'sel' : '') + '" data-act="cal" data-v="' + n + '" aria-pressed="' + (S.when.other === n) + '" aria-label="' + fmtDate(d) + '">' + d.getDate() + '</button>';
+    else cells += '<span class="off" aria-hidden="true">' + d.getDate() + '</span>';
+  }
+  return '<div class="cal"><div class="cal-grid cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>' +
+    '<div class="cal-grid" role="group" aria-label="Pick a date, up to two weeks ahead">' + cells + '</div></div>';
 }
 function vHome() {
-  var locChip = LOC.mine ? '<span class="chip">' + ico('pin', 15) + 'Near you</span>'
-    : '<button class="chip" data-act="loc">' + ico('pin', 15) + (LOC.asking ? 'Finding you…' : 'Milton Keynes · use my location') + '</button>';
+  fixWhen();
+  var w = S.when, off = curOffset(), open = todayOpen(), h = nowH();
+  var dayBtn = function (v, label, dis) { return '<button class="' + (w.mode === v ? 'sel' : '') + '" data-act="day" data-v="' + v + '" aria-pressed="' + (w.mode === v) + '"' + (dis ? ' disabled' : '') + '>' + label + '</button>'; };
+  var times = [['morning', 'Morning', '9–12'], ['afternoon', 'Afternoon', '12–5'], ['evening', 'Evening', '5–9'], ['allday', 'All day', '9–9']].map(function (t) {
+    var dis = off === 0 && passedToday(t[0]), sel = !dis && w.period === t[0];
+    var sub = dis ? 'Passed' : (off === 0 && t[0] !== 'allday' && h >= PERIODS[t[0]].from) ? leftShort(PERIODS[t[0]].to - h) : t[2];
+    return '<button class="' + (sel ? 'sel' : '') + '" data-act="time" data-v="' + t[0] + '" aria-pressed="' + sel + '"' + (dis ? ' disabled' : '') + '>' + t[1] + '<span class="sub">' + sub + '</span></button>';
+  }).join('');
+  var wx = wxSummary();
   return '<section class="screen">' +
     '<div class="topbar"><div class="brand">' + logo(32) + 'Chooser</div></div>' +
-    '<h1 class="display" style="margin:10px 0 18px;font-size:44px;line-height:1.02;color:var(--ink)">Let’s choose</h1>' +
-    '<div class="context"><div class="chips"><span class="chip">' + ico('clock', 15) + dayName() + ' ' + clock(nowH()) + '</span>' + weatherChip() + locChip + '</div>' +
-    '<p class="muted" style="margin:0;font-size:12px">' + (LOC.mine ? 'Used to tailor ideas. Your location isn’t stored or shared.' : 'Used to tailor ideas. Your location is only used if you tap, and isn’t stored.') + '</p></div>' +
+    '<h1 class="display" style="margin:8px 0 16px;font-size:44px;line-height:1.02;color:var(--ink)">Let’s choose</h1>' +
+    '<div style="display:flex;flex-direction:column;gap:14px">' +
+      '<div class="field"><p class="field-label" id="dayL">Which day?</p><div class="seg seg3" role="group" aria-labelledby="dayL">' +
+        dayBtn('today', 'Today', !open) + dayBtn('tomorrow', 'Tomorrow') + dayBtn('other', 'Another day') + '</div>' +
+        (w.mode === 'other' ? calHtml() : '') + '</div>' +
+      '<div class="field"><p class="field-label" id="timeL">What time?</p><div class="seg seg4" role="group" aria-labelledby="timeL">' + times + '</div></div>' +
+      '<div class="field"><p class="field-label">Where?</p><div class="where">' + ico('pin', 18) + '<span>Milton Keynes <small>· other locations coming soon</small></span></div></div>' +
+      '<div class="wx" role="status">' + ico(wx.icon, 26) + '<span><span class="k">' + whenTitle() + '</span><span class="v">' + wx.text + '</span></span></div>' +
+    '</div>' +
     '<div class="grow" style="min-height:24px"></div>' +
-    '<button class="big-btn" data-act="start"><span><span class="t">What shall we do?</span><span class="s">4 quick taps, then swipe</span></span><span class="arrow">' + ico('arrowRight', 22, 2.2) + '</span></button>' +
-    '<button class="alt-btn" data-act="surprise"><span><span class="t">Surprise me</span><span class="s">No questions. Based on the weather and time.</span></span><span class="ico">' + ico('shuffle', 20) + '</span></button>' +
+    '<button class="big-btn" data-act="start"><span><span class="t">What shall we do?</span><span class="s">3 quick taps, then swipe</span></span><span class="arrow">' + ico('arrowRight', 22, 2.2) + '</span></button>' +
+    '<button class="btn btn-outline" data-act="surprise" style="margin-top:10px;width:100%">' + ico('shuffle', 18) + 'Surprise me</button>' +
     '</section>';
-}
-function whenOptions() {
-  var h = nowH(), cur = slot('now');
-  var opts = [{ v: 'now', label: 'Right now', sub: 'This ' + PERIODS[cur.period].label + ', ' + hoursText(Math.max(0, PERIODS[cur.period].to - cur.start)) + ' left' }];
-  ['morning', 'afternoon', 'evening'].forEach(function (p) { if (p !== cur.period && PERIODS[p].from > h) opts.push({ v: p, label: 'This ' + PERIODS[p].label, sub: 'From ' + clock(PERIODS[p].from) }); });
-  if (h < 10) opts.push({ v: 'allday', label: 'All day', sub: '9am to 9pm' });
-  return opts;
 }
 function vQuestions() {
   var q = QS[S.step], a = S.a;
-  var opts = q.key === 'who' ? WHO : q.key === 'energy' ? ENERGY : q.key === 'io' ? [{ v: 'in', label: 'Stay in' }, { v: 'out', label: 'Head out' }] : whenOptions();
+  var opts = q.key === 'who' ? WHO : q.key === 'energy' ? ENERGY : [{ v: 'in', label: 'Stay in' }, { v: 'out', label: 'Head out' }];
   var prog = QS.map(function (x, i) { return '<span class="' + (i <= S.step ? 'on' : '') + '"></span>'; }).join('');
   var optHtml = opts.map(function (o) {
     var sel = q.multi ? a.who.indexOf(o.v) !== -1 : a[q.key] === o.v;
@@ -562,7 +650,9 @@ document.addEventListener('click', function (e) {
   switch (act) {
     case 'enter': go('home'); break;
     case 'phrase': S.phrase = (S.phrase + 1) % PHRASES.length; render(); break;
-    case 'loc': askLocation(); break;
+    case 'day': if (!el.disabled) { S.when.mode = v; fixWhen(); render(); } break;
+    case 'cal': S.when.other = parseInt(v, 10); render(); break;
+    case 'time': if (!el.disabled) { S.when.period = v; render(); } break;
     case 'start': startQuestions(); break;
     case 'surprise': S.mode = 'surprise'; finish(); break;
     case 'home': go('home'); break;
@@ -587,11 +677,10 @@ document.addEventListener('click', function (e) {
 });
 
 /* ---------- Start ---------- */
-var remembered = false;
-try { remembered = localStorage.getItem('chooser-loc') === 'yes'; } catch (e) {}
+S.when.period = todayOpen() ? firstOpenToday() : 'morning';
+fixWhen();
 render();
 loadWeather();
-if (remembered) askLocation();
 setInterval(function () { if (S.screen === 'home') render(); }, 60000);
 </script>
 </body>
