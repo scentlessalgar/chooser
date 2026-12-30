@@ -6,7 +6,7 @@
 <title>Chooser</title>
 <meta name="description" content="Chooser: a quick way for a family to decide what to do.">
 <meta name="theme-color" content="#121014">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF5FA2'/%3E%3Csvg x='0' y='0' width='64' height='64' viewBox='-9 2 33 33' preserveAspectRatio='xMaxYMax meet'%3E%3Cpath fill='%23121014' d='M24 2.2C22.6 2.2 21.3 2.4 20.3 2.9L19.3 2.3L18.9 3.9C17.9 4.9 17.3 6.4 17.3 8.2L17.5 10.3C16.3 10 15.7 11.1 15.9 12.3C16.1 13.5 16.9 14.1 17.8 13.9C18.3 15.9 19.9 17.6 21.9 18.3L22 20.3C19.4 20.7 16.1 21.3 14.2 22.4L12.6 46H24Z M7.8 25.3L1.7 24.6C0.6 24.5 0.4 22.9 1.5 22.8L5.3 22.5L6.3 20.4C6.7 19.6 7.9 19.9 7.7 20.8L7.6 22.7Z'/%3E%3Cpath d='M15.4 23.9L9.4 31.4L6.9 24' fill='none' stroke='%23121014' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23121014'/%3E%3Crect x='24' y='20' width='40' height='58' rx='7' fill='%234A3F52' transform='rotate(-12 44 49)'/%3E%3Cg transform='rotate(10 56 51)'%3E%3Crect x='36' y='22' width='40' height='58' rx='7' fill='%23FF5FA2'/%3E%3Cpath d='M56 70C56 70 42 56 42 46A14 14 0 0 1 70 46C70 56 56 70 56 70Z' fill='%23121014'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,8 +28,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .muted { color: var(--muted); }
 .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 12px; }
 .round { width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; flex-shrink: 0; }
-.logo { position: relative; overflow: hidden; border-radius: 10px; background: var(--ink); flex-shrink: 0; }
-.logo::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--ink); border-radius: inherit; pointer-events: none; }
+.logo { position: relative; flex-shrink: 0; }
 .logo svg { display: block; width: 100%; height: 100%; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); }
 .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 16px; border: none; font-size: 17px; font-weight: 600; cursor: pointer; text-decoration: none; padding: 0 18px; }
@@ -145,9 +144,10 @@ function ico(name, size, sw) {
   return '<svg width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + I[name] + '"/></svg>';
 }
 function logo(size) {
-  return '<span class="logo" style="width:' + size + 'px;height:' + size + 'px" aria-hidden="true"><svg viewBox="-9 2 33 33" preserveAspectRatio="xMaxYMax meet">' +
-    '<path fill="#121014" d="M24 2.2C22.6 2.2 21.3 2.4 20.3 2.9L19.3 2.3L18.9 3.9C17.9 4.9 17.3 6.4 17.3 8.2L17.5 10.3C16.3 10 15.7 11.1 15.9 12.3C16.1 13.5 16.9 14.1 17.8 13.9C18.3 15.9 19.9 17.6 21.9 18.3L22 20.3C19.4 20.7 16.1 21.3 14.2 22.4L12.6 46H24Z M7.8 25.3L1.7 24.6C0.6 24.5 0.4 22.9 1.5 22.8L5.3 22.5L6.3 20.4C6.7 19.6 7.9 19.9 7.7 20.8L7.6 22.7Z"/>' +
-    '<path d="M15.4 23.9L9.4 31.4L6.9 24" fill="none" stroke="#121014" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  return '<span class="logo" style="width:' + size + 'px;height:' + size + 'px" aria-hidden="true"><svg viewBox="12 12 76 76">' +
+    '<rect x="24" y="20" width="40" height="58" rx="7" fill="#4A3F52" transform="rotate(-12 44 49)"/>' +
+    '<g transform="rotate(10 56 51)"><rect x="36" y="22" width="40" height="58" rx="7" fill="#FF5FA2"/>' +
+    '<path d="M56 68C56 68 44 56 44 47A12 12 0 0 1 68 47C68 56 56 68 56 68Z" fill="#121014"/><circle cx="56" cy="47" r="4.5" fill="#FF5FA2"/></g></svg></span>';
 }
 
 /* ---------- Card scenes (style G) ---------- */
